@@ -1,7 +1,7 @@
 from selenium import webdriver
 from urban_routes_page import UrbanRoutesPage
 
-SERVER_URL = "SERVER URL"
+SERVER_URL = "https://cnt-f266bd40-db48-4ce8-9425-228973f1d018.containerhub.tripleten-services.com?lng=es"
 
 
 def test_to_label_for():

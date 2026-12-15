@@ -1,7 +1,7 @@
 from selenium import webdriver
 from urban_routes_page import UrbanRoutesPage
 
-SERVER_URL = "SERVER URL"
+SERVER_URL = "https://cnt-8238cd0c-9652-4083-99de-6fab1176f1f3.containerhub.tripleten-services.com?lng=es"
 
 
 def test_camping_step():
@@ -12,7 +12,7 @@ def test_camping_step():
 
     try:
         driver.maximize_window()
-        driver.get(SERVER_URL)
+        driver.get("https://cnt-8238cd0c-9652-4083-99de-6fab1176f1f3.containerhub.tripleten-services.com?lng=es")
 
         page = UrbanRoutesPage(driver)
         page.choose_camping_car(from_address, to_address)
