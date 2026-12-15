@@ -1,7 +1,7 @@
 from selenium import webdriver
 from urban_routes_page import UrbanRoutesPage
 
-SERVER_URL = "SERVER URL"
+SERVER_URL = "https://cnt-f266bd40-db48-4ce8-9425-228973f1d018.containerhub.tripleten-services.com?lng=es"
 
 
 def test_return_route_addresses():
@@ -11,11 +11,10 @@ def test_return_route_addresses():
 
     try:
         driver.maximize_window()
-        driver.get(SERVER_URL)
+        driver.get("https://cnt-f266bd40-db48-4ce8-9425-228973f1d018.containerhub.tripleten-services.com?lng=es")
 
         page = UrbanRoutesPage(driver)
-        page.enter_from_location(from_address)
-        page.enter_to_location(to_address)
+        page.enter_locations(from_address,to_address)
 
         assert page.get_from_location() == from_address
         assert page.get_to_location() == to_address

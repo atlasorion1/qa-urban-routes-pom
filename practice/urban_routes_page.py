@@ -20,6 +20,8 @@ class UrbanRoutesPage:
     DURATION_TEXT_LOCATOR = (By.CSS_SELECTOR, ".results-text .duration")
     # 9.4.2: añade aquí LOGO_LOCATOR y TO_LABEL_LOCATOR
 
+    LOGO_LOCATOR = (By.CLASS_NAME, "logo-image")
+    TO_LABEL_LOCATOR =(By.XPATH,"//input[@id='to']/following-sibling::label")
     def __init__(self, driver):
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
@@ -90,8 +92,34 @@ class UrbanRoutesPage:
         return duration_text.text
 
     # 9.4.2: añade aquí get_logo_alt() y get_to_label_for()
+    def get_logo_alt(self):
+        logo_alt = self.wait.until(
+            EC.visibility_of_element_located(self.LOGO_LOCATOR)
+        )
+    def get_to_label_for(self):
+        return WebDriverWait(self.driver, 10).until(
+            EC.visibility_of_element_located(self.TO_LABEL_LOCATOR)
+        ).get_attribute("for")
+
+    def enter_locations(self, from_field1, to_field1):
+        from_field = self.wait.until(
+            EC.visibility_of_element_located(self.FROM_LOCATOR)
+        )
+        from_field.send_keys(from_field1)
+
+        to_field = self.wait.until(
+            EC.visibility_of_element_located(self.TO_LOCATOR)
+        )
+        to_field.send_keys(to_field1)
 
     # 9.4.3: añade aquí enter_locations() y completa choose_camping_car()
     def choose_camping_car(self, from_address, to_address):
         # Call the existing page methods here
-        pass
+        #self.enter_locations(from_address, to_address)
+        self.enter_from_location(from_address)
+        self.enter_to_location(to_address)
+        self.click_personal_option()
+        self.click_drive_icon()
+        self.click_book_button()
+        self.click_camping()
+
