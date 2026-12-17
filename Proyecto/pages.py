@@ -1,6 +1,5 @@
 import helpers
-from selenium import webdriver
-from selenium.webdriver import DesiredCapabilities, Keys
+from selenium.webdriver import Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
@@ -167,7 +166,6 @@ class UrbanRoutesPage:
         )
         return field_for_enter_comment.get_attribute('value')
 
-
     def click_button_to_add_Blanket_and_Scarves(self):
         self.wait.until(
             EC.element_to_be_clickable(self.Button_to_add_Blanket_and_Scarves)
@@ -199,8 +197,5 @@ class UrbanRoutesPage:
     def get_car_search_mode(self):
         car_search_mode = self.wait.until(
             EC.visibility_of_element_located(self.Car_search_mode)
-        )
-        car_search_mode = WebDriverWait(self.driver, 10).until(
-            EC.visibility_of_element_located((By.CLASS_NAME, "order-body"))
         )
         return car_search_mode
